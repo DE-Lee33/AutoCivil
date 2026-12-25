@@ -26,3 +26,6 @@ REQUEST_DEADLINE_HOURS = 24
 REQUEST_COOLDOWN_DAYS = 72
 LLM_PERIOD_DAYS = 7
 LLM_MAX_CALLS_PER_REAL_DAY = 6
+REQUEST_LEAD_DAYS = 30          # 식량 예상 고갈이 이 일수 이하면 배급 요청
+START_COUPLES = 3               # 20명의 30%(6명)
+BALANCE_TARGET = {"seeds": 100, "min_survivors": 95, "days": 1000}
