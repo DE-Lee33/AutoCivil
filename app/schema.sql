@@ -44,7 +44,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS one_couple_m ON couple(male_id)   WHERE ended_
 CREATE TABLE IF NOT EXISTS building (
   id            TEXT PRIMARY KEY,             -- BLD-000001
   city_id       TEXT NOT NULL REFERENCES city(id),
-  type          TEXT NOT NULL CHECK (type IN ('house','well','farm','lumber')),
+  type          TEXT NOT NULL CHECK (type IN ('house','well','farm','lumberyard')),
   status        TEXT NOT NULL CHECK (status IN ('queued','building','done')),
   labor_done    INTEGER NOT NULL DEFAULT 0,   -- 인일
   queued_day    INTEGER NOT NULL,
