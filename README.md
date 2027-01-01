@@ -13,6 +13,7 @@ python -m venv .venv && .venv\Scripts\activate # macOS, Linux는 source .venv/bi
 pip install -r requirements.txt
 python -m pytest
 
+cp .env.example .env
 uvicorn app.main:app --reload --env-file .env    # http://127.0.0.1:8000/health
 pytest
 ```
