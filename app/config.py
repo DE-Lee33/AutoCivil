@@ -25,6 +25,8 @@ START_STOCK = {"food": 200, "water": 60, "wood": 50}
 START_BUILDINGS = {"house": 5, "well": 1, "farm": 1, "lumberyard": 1}
 REQUEST_EXPIRY_DAYS = 24                                # 시뮬레이션 일수
 REQUEST_COOLDOWN_DAYS = 72
+DAY_SECONDS = 3600              # 현실 1시간 = 1일
+TICK_CHECK_SECONDS = 60         # 밀린 날짜를 확인하는 간격
 LLM_PERIOD_DAYS = 7
 LLM_MAX_CALLS_PER_REAL_DAY = 6
 REQUEST_LEAD_DAYS = 30          # 식량 예상 고갈이 이 일수 이하면 배급 요청

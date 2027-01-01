@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS city (
   seed        INTEGER NOT NULL,
   couple_rate REAL NOT NULL CHECK (couple_rate BETWEEN 0.001 AND 0.01),
   day         INTEGER NOT NULL DEFAULT 0,     -- 마지막으로 확정된 날
+  started_at  INTEGER,                        -- 0일의 현실 시각(UTC epoch 초)
   status      TEXT NOT NULL DEFAULT 'alive' CHECK (status IN ('alive','extinct'))
 );
 
