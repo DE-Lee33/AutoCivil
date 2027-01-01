@@ -79,8 +79,11 @@ def _consume_and_spoil(conn: sqlite3.Connection, city_id: str, stock: dict) -> t
     return consumed, shortage, spoiled
 
 
-def run_day(conn: sqlite3.Connection, city_id: str) -> int:
-    """도시의 하루를 진행하고 확정한 날짜를 돌려준다. 실패하면 하루 전체를 취소한다."""
+def run_day(conn: sqlite3.Connection, city_id: str, until: int | None = None) -> int | None:
+    """도시의 하루를 진행하고 확정한 날짜를 돌려준다. 실패하면 하루 전체를 취소한다.
+
+    until까지 이미 진행했으면 아무것도 바꾸지 않고 None을 돌려준다.
+    """
     # 읽기 전에 쓰기 잠금을 잡아, 동시에 실행돼도 같은 재고를 두 번 읽지 않게 한다.
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -89,6 +92,9 @@ def run_day(conn: sqlite3.Connection, city_id: str) -> int:
             raise ValueError(f"없는 도시: {city_id}")
         if row[1] != "alive":
             raise ValueError(f"종료된 도시: {city_id}")
+        if until is not None and row[0] >= until:  # 잠금 안에서 확인해야 앞서가지 않는다
+            conn.rollback()
+            return None
         day = row[0] + 1
 
         stock = dict(conn.execute("SELECT type, amount FROM resource WHERE city_id = ?", (city_id,)))
