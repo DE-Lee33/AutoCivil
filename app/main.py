@@ -22,7 +22,7 @@ def tick_once() -> int:
     conn = connect()  # SQLite 연결은 만든 스레드에서만 쓴다
     try:
         ensure_city(conn, CITY_ID, int(os.getenv("CITY_SEED", "1")),
-                    os.getenv("AI_TYPE", "autonomous"), day_seconds=day_seconds)
+                    os.getenv("AI_TYPE", "cooperative"), day_seconds=day_seconds)
         return catch_up(conn, CITY_ID, day_seconds=day_seconds)
     finally:
         conn.close()
