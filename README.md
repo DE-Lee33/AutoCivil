@@ -13,8 +13,7 @@ python -m venv .venv && .venv\Scripts\activate # macOS, Linux는 source .venv/bi
 pip install -r requirements.txt
 python -m pytest
 
-cp .env.example .env
-uvicorn app.main:app --reload    # http://127.0.0.1:8000/health
+uvicorn app.main:app --reload --env-file .env    # http://127.0.0.1:8000/health
 pytest
 ```
 
@@ -30,4 +29,4 @@ pytest
 | `docs/open-questions.md` | 확정이 필요한 사항 |
 
 ## 상태
-1주차: 뼈대만 있습니다. 시뮬레이션 로직은 아직 구현하지 않았습니다.
+
