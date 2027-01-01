@@ -2,14 +2,18 @@ import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, RedirectResponse
 
 from app import config
 from app.db import connect
 from app.engine.scheduler import catch_up, ensure_city
+from app.web.state import city_state
 
 CITY_ID = "CITY-0001"
+PAGE = Path(__file__).with_name("web") / "index.html"
 log = logging.getLogger("uvicorn.error")
 
 
@@ -48,3 +52,25 @@ app = FastAPI(title="Autonomous Civilization", lifespan=lifespan)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/")
+def home() -> RedirectResponse:
+    return RedirectResponse(f"/city/{CITY_ID}")
+
+
+@app.get("/city/{city_id}")
+def city_page(city_id: str) -> FileResponse:
+    return FileResponse(PAGE)
+
+
+@app.get("/api/city/{city_id}")
+def city_api(city_id: str) -> dict:
+    conn = connect()
+    try:
+        state = city_state(conn, city_id)
+    finally:
+        conn.close()
+    if state is None:
+        raise HTTPException(404, "없는 마을")
+    return state
