@@ -1,6 +1,7 @@
 # AUTONOMOUS CIVILIZATION
 
 AI 통치자가 운영하는 마을을 누구나 지켜보는 자율 문명 시뮬레이션.
+배포(30일 trial 상태) https://autocivil-production.up.railway.app/city/CITY-0001
 
 ## 원칙
 - AI는 제안하고, 엔진이 검증하고 적용합니다.
