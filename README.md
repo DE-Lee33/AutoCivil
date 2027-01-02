@@ -29,5 +29,6 @@ pytest
 | `tests/` | 1주차 테스트 항목 |
 | `docs/open-questions.md` | 확정이 필요한 사항 |
 
-## 상태
+## 문서
+개발기록 https://app.notion.com/p/AUTONOMOUS-CIVILIZATION-44141a2e0ed6817d965dfbdf4ac3cca4?source=copy_link
 
